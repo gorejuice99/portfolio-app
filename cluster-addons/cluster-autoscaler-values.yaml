@@ -1,0 +1,27 @@
+cloudProvider: aws
+awsRegion: us-east-1
+
+autoDiscovery:
+  clusterName: client-a-dev-eks
+  
+rbac:
+  serviceAccount:
+    create: true
+    name: cluster-autoscaler
+  
+extraArgs:
+  balance-similar-node-groups: "true"
+  skip-nodes-with-system-pods: "false"
+ 
+  scale-down-unneeded-time: "2m"
+  scale-down-delay-after-add: "5m"
+
+
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 100Mi
+  limits:
+    cpu: 200m
+    memory: 300Mi

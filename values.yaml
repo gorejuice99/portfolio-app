@@ -1,0 +1,30 @@
+replicaCount: 1
+
+image: 
+  repository: nginx
+  tag: alpine
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi
+
+readinessProbe:
+  path: /
+  port: 80
+  initialDelaySeconds: 3
+  periodSeconds: 5
+
+livenessProbe:
+  path: /
+  port: 80
+  initialDelaySeconds: 10
+  periodSeconds: 10
